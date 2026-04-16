@@ -1,0 +1,169 @@
+{
+    "propertySpec": [
+        "submitter.id",
+        "submitter.name",
+        "submitter.email",
+        "name",
+        "description",
+        "asset_card_url.value",
+        "asset_card_url.na",
+        "code",
+        "publish_date",
+        "priority",
+        "reviewer",
+        "reviewer.id",
+        "reviewer.name",
+        "category",
+        "collaborator.id",
+        "collaborator.name",
+        "collaborator.org"
+    ],
+    "validationRules": {
+        "properties": {
+            "submitter": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "integer"
+                            }
+                        ]
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "email"
+                ]
+            },
+            "name": {
+                "type": "string"
+            },
+            "description": {
+                "type": "string"
+            },
+            "asset_card_url": {
+                "type": "object",
+                "properties": {
+                    "value": {
+                        "type": "string"
+                    },
+                    "na": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "value",
+                    "na"
+                ]
+            },
+            "code": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 15,
+                "pattern": "^[A-Z0-9_-]+$"
+            },
+            "publish_date": {
+                "type": "string",
+                "format": "date"
+            },
+            "priority": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+            },
+            "reviewer": {
+                "anyOf": [
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            },
+                            "name": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id"
+                        ]
+                    }
+                ]
+            },
+            "category": {
+                "type": "string",
+                "enum": [
+                    "TECHNOLOGY",
+                    "DESIGN",
+                    "BUSINESS"
+                ]
+            },
+            "collaborator": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "string"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "org": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "id",
+                        "name",
+                        "org"
+                    ]
+                },
+                "uniqueItems": true
+            }
+        },
+        "required": [
+            "name",
+            "description"
+        ],
+        "allOf": [
+            {
+                "if": {
+                    "properties": {
+                        "asset_card_url": {
+                            "properties": {
+                                "na": {
+                                    "const": false
+                                }
+                            }
+                        }
+                    }
+                },
+                "then": {
+                    "properties": {
+                        "asset_card_url": {
+                            "properties": {
+                                "value": {
+                                    "format": "uri"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

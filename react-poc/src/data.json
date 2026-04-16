@@ -1,0 +1,35 @@
+{
+    "properties": {
+        "submitter": {
+            "id": 101,
+            "name": "Alice Developer",
+            "email": "alice@example.com"
+        },
+        "name": "NextGen Dashboard",
+        "description": "Revamping the analytics interface.",
+        "asset_card_url": {
+            "value": "https://example.com/assets/dashboard-v2.png",
+            "na": false
+        },
+        "code": "DASH-V2",
+        "publish_date": "2026-04-17",
+        "priority": 1,
+        "reviewer": {
+            "id": 202,
+            "name": "Bob Manager"
+        },
+        "category": "TECHNOLOGY",
+        "collaborator": [
+            {
+                "id": "collab-1",
+                "name": "Charlie",
+                "org": "Design"
+            },
+            {
+                "id": "collab-2",
+                "name": "Diana",
+                "org": "Engineering"
+            }
+        ]
+    }
+}
